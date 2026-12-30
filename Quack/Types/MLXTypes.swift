@@ -189,7 +189,7 @@ public func mlxHubCacheDirectory() -> URL? {
 /// model id (`<org>/<name>`) with its repo directory (the parent of
 /// `snapshots`, which also holds `blobs`).
 public func mlxDownloadedModelRepoDirectories() -> [(id: String, directory: URL)] {
-    guard let hubDirectory = mlxHubCacheDirectory() else { return [] }
+    guard let hubDirectory = mlxHubCacheDirectory()?.resolvingSymlinksInPath() else { return [] }
     let fileManager = FileManager.default
 
     guard fileManager.fileExists(atPath: hubDirectory.path) else { return [] }
